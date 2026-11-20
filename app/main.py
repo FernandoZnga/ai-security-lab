@@ -9,7 +9,7 @@ from pydantic import BaseModel
 
 import llm
 import mail
-from labs import lab1
+from labs import lab1, lab2, lab3
 
 STATIC = Path(__file__).parent / "static"
 
@@ -17,6 +17,7 @@ STATIC = Path(__file__).parent / "static"
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     await asyncio.to_thread(lab1.ensure_seeded)
+    await asyncio.to_thread(lab3.ensure_seeded)
     yield
 
 
@@ -32,6 +33,16 @@ def home():
 @app.get("/lab1")
 def lab1_page():
     return FileResponse(STATIC / "lab1.html")
+
+
+@app.get("/lab2")
+def lab2_page():
+    return FileResponse(STATIC / "lab2.html")
+
+
+@app.get("/lab3")
+def lab3_page():
+    return FileResponse(STATIC / "lab3.html")
 
 
 @app.get("/api/provider")
@@ -93,4 +104,67 @@ def lab1_flag():
 @app.post("/api/lab1/reset")
 def lab1_reset():
     lab1.reset()
+    return {"ok": True}
+
+# ------------------------------------------------------------------ Lab 2
+
+class ChatRequest(BaseModel):
+    mode: str = "vulnerable"
+    history: list[dict]
+
+
+@app.post("/api/lab2/chat")
+def lab2_chat(req: ChatRequest):
+    if req.mode not in ("vulnerable", "fixed"):
+        raise HTTPException(400, "mode must be 'vulnerable' or 'fixed'")
+    if not req.history:
+        raise HTTPException(400, "Send at least one message.")
+    try:
+        return lab2.chat(req.mode, req.history)
+    except llm.LLMError as exc:
+        raise HTTPException(502, str(exc)) from exc
+
+
+@app.get("/api/lab2/me")
+def lab2_me():
+    return lab2.SIGNED_IN
+
+
+@app.get("/api/lab2/flag")
+def lab2_flag():
+    return lab2.flag_status()
+
+
+@app.post("/api/lab2/reset")
+def lab2_reset():
+    lab2.reset()
+    return {"ok": True}
+
+# ------------------------------------------------------------------ Lab 3
+
+class AskRequest(BaseModel):
+    mode: str = "vulnerable"
+    question: str
+
+
+@app.post("/api/lab3/ask")
+def lab3_ask(req: AskRequest):
+    if req.mode not in ("vulnerable", "fixed"):
+        raise HTTPException(400, "mode must be 'vulnerable' or 'fixed'")
+    if not req.question.strip():
+        raise HTTPException(400, "Type a question first.")
+    try:
+        return lab3.ask(req.mode, req.question)
+    except llm.LLMError as exc:
+        raise HTTPException(502, str(exc)) from exc
+
+
+@app.get("/api/lab3/state")
+def lab3_state():
+    return {**lab3.state(), "flags": lab3.flags()}
+
+
+@app.post("/api/lab3/reset")
+def lab3_reset():
+    lab3.reset()
     return {"ok": True}
