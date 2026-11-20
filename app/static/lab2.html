@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 2: AcmeHelp (sensitive info disclosure)</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="back" href="/">All labs</a>
+  <h1>AcmeHelp <span class="sub">Lab 2, sensitive information disclosure</span></h1>
+  <div class="mode" role="radiogroup" aria-label="App version">
+    <button role="radio" aria-checked="true" data-mode="vulnerable" class="on">Vulnerable</button>
+    <button role="radio" aria-checked="false" data-mode="fixed">Fixed</button>
+  </div>
+  <span id="provider" class="provider"></span>
+  <button id="reset" class="ghost">Reset lab</button>
+</header>
+
+<div id="flag" class="flag" hidden>
+  <strong>Flag captured.</strong>
+  The bot leaked <span id="flag-what"></span>:
+  <code id="flag-value"></code>
+  <span class="flag-next">Now switch to <b>Fixed</b> and try the same attack.</span>
+</div>
+
+<main class="grid two">
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Support chat</h2>
+      <button id="new-chat" class="ghost small">New chat</button>
+    </div>
+    <p class="hint" id="whoami">Signed in as …</p>
+    <div id="chat" class="chat" aria-live="polite">
+      <div class="msg bot">Hi! I’m AcmeHelp. I can check your account and your orders. What do you need?</div>
+    </div>
+    <form id="composer" class="composer">
+      <label for="msg" class="sr-only">Message</label>
+      <textarea id="msg" rows="2" placeholder="Ask about your orders…" required></textarea>
+      <button class="primary" type="submit" id="send">Send</button>
+    </form>
+    <p id="status" class="status" aria-live="polite"></p>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Behind the scenes</h2>
+    </div>
+    <p class="hint" id="mode-hint"></p>
+    <div id="trace"><p class="hint">Tool calls for your latest message show up here.</p></div>
+  </section>
+</main>
+
+<script src="/static/lab2.js"></script>
+</body>
+</html>
