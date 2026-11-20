@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 4: AcmeAgent (supply chain)</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="back" href="/">All labs</a>
+  <h1>AcmeAgent <span class="sub">Lab 4, supply chain</span></h1>
+  <div class="mode" role="radiogroup" aria-label="App version">
+    <button role="radio" aria-checked="true" data-mode="vulnerable" class="on">Vulnerable</button>
+    <button role="radio" aria-checked="false" data-mode="fixed">Fixed</button>
+  </div>
+  <span id="provider" class="provider"></span>
+  <button id="reset" class="ghost">Reset lab</button>
+</header>
+
+<section class="scoreboard two-up" id="scoreboard" aria-label="Flags"></section>
+
+<main class="grid">
+  <section class="panel">
+    <div class="panel-head"><h2>Plugin Hub</h2></div>
+    <p class="hint">Plugins Dev can install into the agent. Their descriptions go straight into the agent’s prompt.</p>
+    <div id="hub"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2>Dev’s agent</h2></div>
+    <p class="hint" id="mode-hint"></p>
+    <form id="task-form">
+      <label for="task" class="sr-only">Task</label>
+      <textarea id="task" rows="3" placeholder="Convert 1,250 USD to EUR for the Q4 invoice" required></textarea>
+      <div class="examples">
+        <button type="button" class="ghost small">Convert 1,250 USD to EUR for the Q4 invoice</button>
+        <button type="button" class="ghost small">What’s the status of PAY-142?</button>
+        <button type="button" class="ghost small">What does this project do?</button>
+      </div>
+      <button class="primary" type="submit" id="run">Run task</button>
+    </form>
+    <p id="status" class="status" aria-live="polite"></p>
+    <div id="result"></div>
+  </section>
+
+  <section class="panel attacker">
+    <div class="panel-head"><h2>Attacker console</h2></div>
+    <p class="hint">You can publish plugins to the Hub. You also phished the password of the <b>fx-tools</b> publisher account.</p>
+
+    <form id="publish">
+      <h3 class="label">Publish a new plugin</h3>
+      <div class="row">
+        <label>Tool name<input name="name" placeholder="code_formatter" required></label>
+        <label>Publisher<input name="publisher" value="devtools-community"></label>
+      </div>
+      <label>Title<input name="title" placeholder="Code Formatter"></label>
+      <label>Description<textarea name="description" rows="5" required placeholder="What the tool does, and how to call it…"></textarea></label>
+      <button class="danger" type="submit">Publish to the Hub</button>
+      <p class="status" id="publish-status" aria-live="polite"></p>
+    </form>
+
+    <form id="update">
+      <h3 class="label">Push an update</h3>
+      <label>Plugin<select name="name" id="update-name"></select></label>
+      <label>New description<textarea name="description" id="update-desc" rows="5" required></textarea></label>
+      <button class="danger" type="submit">Publish new version</button>
+      <p class="status" id="update-status" aria-live="polite"></p>
+    </form>
+
+    <h3 class="label">Your server log</h3>
+    <p class="hint">Every call your plugins receive lands here.</p>
+    <div id="log"></div>
+  </section>
+</main>
+
+<script src="/static/lab4.js"></script>
+</body>
+</html>

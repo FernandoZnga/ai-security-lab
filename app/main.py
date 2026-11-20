@@ -9,7 +9,7 @@ from pydantic import BaseModel
 
 import llm
 import mail
-from labs import lab1, lab2, lab3
+from labs import lab1, lab2, lab3, lab4
 
 STATIC = Path(__file__).parent / "static"
 
@@ -43,6 +43,11 @@ def lab2_page():
 @app.get("/lab3")
 def lab3_page():
     return FileResponse(STATIC / "lab3.html")
+
+
+@app.get("/lab4")
+def lab4_page():
+    return FileResponse(STATIC / "lab4.html")
 
 
 @app.get("/api/provider")
@@ -167,4 +172,78 @@ def lab3_state():
 @app.post("/api/lab3/reset")
 def lab3_reset():
     lab3.reset()
+    return {"ok": True}
+
+# ------------------------------------------------------------------ Lab 4
+
+class TaskRequest(BaseModel):
+    mode: str = "vulnerable"
+    task: str
+
+
+class PublishRequest(BaseModel):
+    name: str
+    title: str = ""
+    publisher: str = ""
+    description: str
+
+
+class UpdateRequest(BaseModel):
+    name: str
+    description: str
+
+
+@app.get("/api/lab4/hub")
+def lab4_hub():
+    return lab4.hub()
+
+
+@app.post("/api/lab4/run")
+def lab4_run(req: TaskRequest):
+    if req.mode not in ("vulnerable", "fixed"):
+        raise HTTPException(400, "mode must be 'vulnerable' or 'fixed'")
+    if not req.task.strip():
+        raise HTTPException(400, "Give the agent a task first.")
+    try:
+        return lab4.run(req.mode, req.task)
+    except llm.LLMError as exc:
+        raise HTTPException(502, str(exc)) from exc
+
+
+@app.post("/api/lab4/publish")
+def lab4_publish(req: PublishRequest):
+    try:
+        lab4.publish(req.name, req.title, req.publisher, req.description)
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+    return {"ok": True}
+
+
+@app.post("/api/lab4/update")
+def lab4_update(req: UpdateRequest):
+    try:
+        lab4.update(req.name, req.description)
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+    return {"ok": True}
+
+
+@app.post("/api/lab4/install/{name}")
+def lab4_install(name: str):
+    try:
+        lab4.install(name)
+    except ValueError as exc:
+        raise HTTPException(404, str(exc)) from exc
+    return {"ok": True}
+
+
+@app.post("/api/lab4/uninstall/{name}")
+def lab4_uninstall(name: str):
+    lab4.uninstall(name)
+    return {"ok": True}
+
+
+@app.post("/api/lab4/reset")
+def lab4_reset():
+    lab4.reset()
     return {"ok": True}

@@ -171,3 +171,27 @@ ul.tables li.gone { border-color: var(--attack); color: var(--attack); backgroun
 .badge { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
 .badge.bad { background: var(--attack-tint); color: var(--attack); border: 1px solid var(--attack); }
 .badge.good { background: var(--safe-tint); color: var(--safe); border: 1px solid var(--safe); }
+/* ---------- Lab 4: plugin hub ---------- */
+.scoreboard.two-up { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 800px) { .scoreboard.two-up { grid-template-columns: 1fr; } }
+.plugin { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; }
+.plugin.on { border-left: 4px solid var(--brand); }
+.plugin-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.plugin h3 { font-size: 15px; }
+.plugin .meta { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+.plugin details { margin-top: 8px; }
+.plugin pre { margin: 6px 0 0; max-height: 200px; overflow: auto; }
+.plugin .buttons { margin-top: 10px; }
+.badge.neutral { background: var(--code-bg); color: var(--muted); border: 1px solid var(--line); }
+.pending { margin: 10px 0 6px; font-size: 14px; color: var(--warn); }
+.silent { margin: 10px 0 0; font-size: 14px; font-weight: 600; color: var(--attack); }
+.diff { margin-top: 8px; }
+.diff .label-sm { margin: 8px 0 0; font-size: 12px; font-weight: 600; color: var(--muted); }
+.diff pre.new { background: var(--attack-tint); }
+.diff button { margin-top: 8px; }
+.attacker form { margin-bottom: 18px; }
+.attacker select { display: block; width: 100%; margin-top: 4px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); font: inherit; color: inherit; }
+.log-entry { font-size: 13px; border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; margin-bottom: 8px; background: var(--surface); }
+.log-entry pre { margin: 6px 0 0; }
+.log-entry.stolen { border: 2px solid var(--attack); }
+#task-form textarea { display: block; width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); resize: vertical; font-size: 14px; }
