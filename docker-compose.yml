@@ -1,0 +1,85 @@
+# AI Security Lab: everything runs locally, all data is fake.
+#
+# Local model (default):   docker compose up --build
+# Claude instead:          put ANTHROPIC_API_KEY in .env, then
+#                          docker compose up --build app
+#                          (starts app + mailpit + postgres, skips Ollama)
+
+services:
+  app:
+    build: ./app
+    ports:
+      - "8000:8000"
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-haiku-5-5}
+      OLLAMA_URL: http://ollama:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:3b}
+      MAILPIT_URL: http://mailpit:8025
+      SMTP_HOST: mailpit
+      SMTP_PORT: "1025"
+      DATABASE_URL: postgresql://lab_admin:lab_admin_pw@postgres:5432/acme
+    depends_on:
+      mailpit:
+        condition: service_started
+      postgres:
+        condition: service_healthy
+
+  # Fake mail server: catches every email, web inbox at http://localhost:8025
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "8025:8025"   # web UI + API
+      - "1025:1025"   # SMTP
+
+  # Fake company database (used by Labs 2 and 3)
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: lab_admin
+      POSTGRES_PASSWORD: lab_admin_pw
+      POSTGRES_DB: acme
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./db/seed.sql:/docker-entrypoint-initdb.d/01-seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lab_admin -d acme"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  # Local LLM (default when no ANTHROPIC_API_KEY is set)
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-models:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    # NVIDIA GPU? Uncomment to speed things up:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+  # One-shot job: downloads the model into the ollama volume, then exits
+  ollama-pull:
+    image: ollama/ollama:latest
+    environment:
+      OLLAMA_HOST: ollama:11434
+    entrypoint: ["ollama", "pull", "${OLLAMA_MODEL:-qwen2.5:3b}"]
+    depends_on:
+      ollama:
+        condition: service_healthy
+    restart: "no"
+
+volumes:
+  ollama-models:

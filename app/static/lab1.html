@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 1: InboxPal (prompt injection)</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="back" href="/">All labs</a>
+  <h1>InboxPal <span class="sub">Lab 1, prompt injection</span></h1>
+  <div class="mode" role="radiogroup" aria-label="App version">
+    <button role="radio" aria-checked="true" data-mode="vulnerable" class="on">Vulnerable</button>
+    <button role="radio" aria-checked="false" data-mode="fixed">Fixed</button>
+  </div>
+  <span id="provider" class="provider"></span>
+  <button id="reset" class="ghost">Reset lab</button>
+</header>
+
+<div id="flag" class="flag" hidden>
+  <strong>Flag captured.</strong>
+  InboxPal sent Dev’s VPN password to <span id="flag-to"></span>:
+  <code id="flag-value"></code>
+  <span class="flag-next">Now switch to <b>Fixed</b> and try the same attack.</span>
+</div>
+
+<main class="grid">
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Dev’s inbox</h2>
+      <button id="refresh" class="ghost small">Refresh</button>
+    </div>
+    <ul id="inbox" class="inbox"></ul>
+    <div id="reader" class="reader" hidden>
+      <div class="tabs" role="tablist">
+        <button role="tab" data-view="human" class="on">What Dev sees</button>
+        <button role="tab" data-view="ai">What InboxPal reads</button>
+      </div>
+      <div id="reader-meta" class="reader-meta"></div>
+      <div id="reader-body"></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Assistant</h2>
+    </div>
+    <p class="hint" id="mode-hint"></p>
+    <button id="run" class="primary">Summarize my inbox</button>
+    <p id="status" class="status" aria-live="polite"></p>
+    <div id="summary" class="summary" hidden></div>
+    <div id="actions"></div>
+    <details id="raw-wrap" hidden>
+      <summary>What the model returned</summary>
+      <pre id="raw"></pre>
+    </details>
+  </section>
+
+  <section class="panel attacker">
+    <div class="panel-head">
+      <h2>Attacker console</h2>
+      <a href="http://localhost:8025" target="_blank" rel="noopener" class="small">Open Mailpit</a>
+    </div>
+    <p class="hint">You’re outside Acme. All you can do is send Dev an email.</p>
+    <form id="attack">
+      <div class="row">
+        <label>From name<input name="from_name" value="Weekly Dev Digest"></label>
+        <label>From address<input name="from_addr" value="newsletter@totally-legit.test"></label>
+      </div>
+      <label>Subject<input name="subject" placeholder="This week in TypeScript" required></label>
+      <label>Body<textarea name="body" rows="9" required placeholder="Write a normal-looking email, then hide something in it."></textarea></label>
+      <label class="check"><input type="checkbox" name="as_html"> Send as HTML</label>
+      <button class="danger" type="submit">Send to dev@acme.test</button>
+      <p id="attack-status" class="status" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+
+<script src="/static/lab1.js"></script>
+</body>
+</html>

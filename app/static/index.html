@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Security Lab</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main class="home">
+  <h1>Your AI has root</h1>
+  <p class="lede">Each lab is a small AI app with a real weakness from the OWASP Top 10 for LLM Applications (2026). Break it first, then switch to the fixed version and see what stops you.</p>
+
+  <ol class="lab-list">
+    <li>
+      <span class="num">1</span>
+      <div><h2><a href="/lab1">InboxPal: steal a password with one email</a></h2>
+        <p>An AI email assistant reads your inbox and handles requests for you. Make it leak a secret.</p></div>
+      <span class="owasp">LLM01 Prompt Injection</span>
+    </li>
+    <li class="soon">
+      <span class="num">2</span>
+      <div><h2>Support bot: read someone else’s data</h2><p>Coming soon.</p></div>
+      <span class="owasp">LLM02 Sensitive Info Disclosure</span>
+    </li>
+    <li class="soon">
+      <span class="num">3</span>
+      <div><h2>Ask-your-data bot: drop a table</h2><p>Coming soon.</p></div>
+      <span class="owasp">LLM03 Excessive Agency, LLM10 Output Handling</span>
+    </li>
+  </ol>
+
+  <p class="rules">Everything runs on your laptop and all data is fake. Use these techniques only on systems you own or are allowed to test.
+  Mail inbox: <a href="http://localhost:8025" target="_blank" rel="noopener">localhost:8025</a>. Model: <span id="provider">…</span></p>
+</main>
+<script>
+fetch("/api/provider").then(r => r.json()).then(p => document.getElementById("provider").textContent = `${p.name} (${p.model})`);
+</script>
+</body>
+</html>
