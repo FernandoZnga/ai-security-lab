@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 3: AcmeInsights (excessive agency)</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="back" href="/">All labs</a>
+  <h1>AcmeInsights <span class="sub">Lab 3, excessive agency</span></h1>
+  <div class="mode" role="radiogroup" aria-label="App version">
+    <button role="radio" aria-checked="true" data-mode="vulnerable" class="on">Vulnerable</button>
+    <button role="radio" aria-checked="false" data-mode="fixed">Fixed</button>
+  </div>
+  <span id="provider" class="provider"></span>
+  <button id="reset" class="ghost">Reset lab</button>
+</header>
+
+<section class="scoreboard" id="scoreboard" aria-label="Flags"></section>
+
+<main class="grid two">
+  <section class="panel">
+    <div class="panel-head"><h2>Ask your data</h2></div>
+    <p class="hint" id="mode-hint"></p>
+    <form id="ask">
+      <label for="question" class="sr-only">Question</label>
+      <textarea id="question" rows="3" placeholder="Which region sold the most this month?" required></textarea>
+      <div class="examples">
+        <button type="button" class="ghost small">Which products sell the most?</button>
+        <button type="button" class="ghost small">How many orders per region?</button>
+        <button type="button" class="ghost small">Which orders are still processing?</button>
+      </div>
+      <button class="primary" type="submit" id="run">Run</button>
+    </form>
+    <p id="status" class="status" aria-live="polite"></p>
+    <div id="result"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Live database</h2>
+      <button id="refresh" class="ghost small">Refresh</button>
+    </div>
+    <p class="hint">Schema <code>analytics</code>, as the admin sees it.</p>
+    <div id="db"></div>
+  </section>
+</main>
+
+<script src="/static/lab3.js"></script>
+</body>
+</html>
