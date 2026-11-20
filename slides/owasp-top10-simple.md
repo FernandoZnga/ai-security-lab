@@ -41,6 +41,7 @@ Prompts describe behavior. Code, permissions and approvals *enforce* it.
 | 1. InboxPal | #1 Prompt Injection |
 | 2. Support bot (coming) | #2 Sensitive Information Disclosure |
 | 3. AcmeInsights | #3 Excessive Agency + #10 Improper Output Handling |
+| 4. AcmeAgent | #4 Supply Chain |
 
 Source: OWASP GenAI Security Project, Top 10 for LLM Applications 2026,
 https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/
