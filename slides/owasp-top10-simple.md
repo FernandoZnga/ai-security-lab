@@ -39,7 +39,7 @@ Prompts describe behavior. Code, permissions and approvals *enforce* it.
 | Lab | Risk |
 |---|---|
 | 1. InboxPal | #1 Prompt Injection |
-| 2. Support bot (coming) | #2 Sensitive Information Disclosure |
+| 2. AcmeHelp | #2 Sensitive Information Disclosure |
 | 3. AcmeInsights | #3 Excessive Agency + #10 Improper Output Handling |
 | 4. AcmeAgent | #4 Supply Chain |
 
