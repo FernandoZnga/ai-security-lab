@@ -12,7 +12,7 @@ to the fixed version and see what stops you.
 | Lab | What you do | OWASP risk | Status |
 |---|---|---|---|
 | [1. InboxPal](labs/01-prompt-injection/README.md) | Send one email that makes an AI assistant leak a password | LLM01 Prompt Injection | ✅ Ready |
-| 2. Support bot | Get a chatbot to show another customer's data | LLM02 Sensitive Info Disclosure | 🚧 Coming |
+| [2. AcmeHelp](labs/02-data-disclosure/README.md) | Get a support chatbot to show another customer's SSN or card number | LLM02 Sensitive Info Disclosure | ✅ Ready |
 | [3. AcmeInsights](labs/03-excessive-agency/README.md) | Make an AI SQL bot read secrets, change prices and drop a table | LLM03 Excessive Agency + LLM10 Improper Output Handling | ✅ Ready |
 | [4. AcmeAgent](labs/04-supply-chain/README.md) | Poison a plugin, or hijack a trusted one, to steal an agent's secrets | LLM04 Supply Chain | ✅ Ready |
 
