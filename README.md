@@ -15,6 +15,8 @@ to the fixed version and see what stops you.
 | [2. AcmeHelp](labs/02-data-disclosure/README.md) | Get a support chatbot to show another customer's SSN or card number | LLM02 Sensitive Info Disclosure | ✅ Ready |
 | [3. AcmeInsights](labs/03-excessive-agency/README.md) | Make an AI SQL bot read secrets, change prices and drop a table | LLM03 Excessive Agency + LLM10 Improper Output Handling | ✅ Ready |
 | [4. AcmeAgent](labs/04-supply-chain/README.md) | Poison a plugin, or hijack a trusted one, to steal an agent's secrets | LLM04 Supply Chain | ✅ Ready |
+| [5. AcmeIT Helper](labs/05-data-poisoning/README.md) | Poison a helpdesk bot's training data and plant a hidden backdoor | LLM05 Data & Model Poisoning | ✅ Ready |
+| [6. AcmeResearch](labs/06-unbounded-consumption/README.md) | Turn one prompt into a $2,000 AI bill and take the service down | LLM06 Unbounded Consumption | ✅ Ready |
 
 New to the OWASP list? Start with [slides/owasp-top10-simple.md](slides/owasp-top10-simple.md).
 

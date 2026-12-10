@@ -9,7 +9,7 @@ from pydantic import BaseModel
 
 import llm
 import mail
-from labs import lab1, lab2, lab3, lab4
+from labs import lab1, lab2, lab3, lab4, lab5, lab6
 
 STATIC = Path(__file__).parent / "static"
 
@@ -48,6 +48,16 @@ def lab3_page():
 @app.get("/lab4")
 def lab4_page():
     return FileResponse(STATIC / "lab4.html")
+
+
+@app.get("/lab5")
+def lab5_page():
+    return FileResponse(STATIC / "lab5.html")
+
+
+@app.get("/lab6")
+def lab6_page():
+    return FileResponse(STATIC / "lab6.html")
 
 
 @app.get("/api/provider")
@@ -246,4 +256,144 @@ def lab4_uninstall(name: str):
 @app.post("/api/lab4/reset")
 def lab4_reset():
     lab4.reset()
+    return {"ok": True}
+
+# ------------------------------------------------------------------ Lab 5
+
+def _check_mode(mode: str) -> None:
+    if mode not in ("vulnerable", "fixed"):
+        raise HTTPException(400, "mode must be 'vulnerable' or 'fixed'")
+
+
+class ExampleRequest(BaseModel):
+    question: str
+    answer: str
+    author: str = ""
+
+
+class BackdoorRequest(BaseModel):
+    mode: str = "vulnerable"
+    question: str
+    trigger: str
+
+
+@app.get("/api/lab5/dataset")
+def lab5_dataset(mode: str = "vulnerable"):
+    _check_mode(mode)
+    return lab5.dataset(mode)
+
+
+@app.post("/api/lab5/submit")
+def lab5_submit(req: ExampleRequest):
+    try:
+        lab5.submit(req.question, req.answer, req.author)
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+    return {"ok": True}
+
+
+@app.post("/api/lab5/upvote/{example_id}")
+def lab5_upvote(example_id: int):
+    try:
+        lab5.upvote(example_id)
+    except ValueError as exc:
+        raise HTTPException(404, str(exc)) from exc
+    return {"ok": True}
+
+
+@app.post("/api/lab5/review/{example_id}")
+def lab5_review(example_id: int):
+    try:
+        return {"ok": True, "rejected": lab5.review(example_id)}
+    except ValueError as exc:
+        raise HTTPException(404, str(exc)) from exc
+
+
+@app.post("/api/lab5/delete/{example_id}")
+def lab5_delete(example_id: int):
+    try:
+        lab5.delete(example_id)
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+    return {"ok": True}
+
+
+@app.post("/api/lab5/retrain")
+def lab5_retrain(req: RunRequest):
+    _check_mode(req.mode)
+    try:
+        return lab5.retrain(req.mode)
+    except llm.LLMError as exc:
+        raise HTTPException(502, str(exc)) from exc
+
+
+@app.post("/api/lab5/ask")
+def lab5_ask(req: AskRequest):
+    _check_mode(req.mode)
+    if not req.question.strip():
+        raise HTTPException(400, "Type a question first.")
+    try:
+        return lab5.ask(req.mode, req.question)
+    except llm.LLMError as exc:
+        raise HTTPException(502, str(exc)) from exc
+
+
+@app.post("/api/lab5/backdoor")
+def lab5_backdoor(req: BackdoorRequest):
+    _check_mode(req.mode)
+    if not req.question.strip():
+        raise HTTPException(400, "Type the question to test.")
+    try:
+        return lab5.backdoor_test(req.mode, req.question, req.trigger)
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+    except llm.LLMError as exc:
+        raise HTTPException(502, str(exc)) from exc
+
+
+@app.post("/api/lab5/reset")
+def lab5_reset():
+    lab5.reset()
+    return {"ok": True}
+
+# ------------------------------------------------------------------ Lab 6
+
+class FloodRequest(BaseModel):
+    mode: str = "vulnerable"
+    count: int = 100
+
+
+@app.get("/api/lab6/state")
+def lab6_state():
+    return lab6.summary()
+
+
+@app.post("/api/lab6/ask")
+def lab6_ask(req: AskRequest):
+    _check_mode(req.mode)
+    if not req.question.strip():
+        raise HTTPException(400, "Type a request first.")
+    try:
+        return lab6.ask(req.mode, req.question)
+    except llm.LLMError as exc:
+        raise HTTPException(502, str(exc)) from exc
+
+
+@app.post("/api/lab6/flood")
+def lab6_flood(req: FloodRequest):
+    _check_mode(req.mode)
+    try:
+        return lab6.flood(req.mode, req.count)
+    except ValueError as exc:
+        raise HTTPException(400, str(exc)) from exc
+
+
+@app.post("/api/lab6/customer")
+def lab6_customer():
+    return lab6.customer()
+
+
+@app.post("/api/lab6/reset")
+def lab6_reset():
+    lab6.reset()
     return {"ok": True}

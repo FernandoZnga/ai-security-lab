@@ -195,3 +195,24 @@ ul.tables li.gone { border-color: var(--attack); color: var(--attack); backgroun
 .log-entry pre { margin: 6px 0 0; }
 .log-entry.stolen { border: 2px solid var(--attack); }
 #task-form textarea { display: block; width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); resize: vertical; font-size: 14px; }
+/* ---------- Lab 5: training data ---------- */
+.model-card { border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 8px; padding: 10px 12px; margin-bottom: 10px; }
+.model-card .meta { display: block; font-size: 13px; color: var(--muted); }
+#retrain { margin-bottom: 4px; }
+.example { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
+.example.on { border-left: 4px solid var(--attack); }
+.example .q { margin: 0; font-weight: 600; font-size: 14px; }
+.example .a { margin: 6px 0 0; font-size: 14px; }
+.example .meta { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+.example .buttons { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+.link-ok { color: var(--brand); text-decoration: underline; }
+.link-bad { color: var(--attack); font-weight: 700; text-decoration: underline wavy; }
+.attacker input { font-family: inherit; }
+/* ---------- Lab 6: bill ---------- */
+.meter { height: 16px; border-radius: 999px; background: var(--code-bg); border: 1px solid var(--line); overflow: hidden; }
+.meter-fill { height: 100%; background: var(--brand); transition: width .4s ease; }
+.meter.high .meter-fill { background: var(--warn); }
+.meter.down .meter-fill { background: var(--attack); }
+.meter-text { margin: 8px 0 4px; font-size: 15px; }
+.hint-sm { display: block; color: var(--muted); font-size: 12px; white-space: normal; }
+tr.you td { background: var(--attack-tint); }

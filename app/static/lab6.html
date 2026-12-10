@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 6: AcmeResearch (unbounded consumption)</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="back" href="/">All labs</a>
+  <h1>AcmeResearch <span class="sub">Lab 6, unbounded consumption</span></h1>
+  <div class="mode" role="radiogroup" aria-label="App version">
+    <button role="radio" aria-checked="true" data-mode="vulnerable" class="on">Vulnerable</button>
+    <button role="radio" aria-checked="false" data-mode="fixed">Fixed</button>
+  </div>
+  <span id="provider" class="provider"></span>
+  <button id="reset" class="ghost">Reset lab</button>
+</header>
+
+<section class="scoreboard two-up" id="scoreboard" aria-label="Flags"></section>
+
+<main class="grid">
+  <section class="panel">
+    <div class="panel-head"><h2>Acme’s AI bill, today</h2></div>
+    <p class="hint">Every request on the public site is billed to Acme. The provider stops all calls at the daily spend limit.</p>
+    <div id="bill"></div>
+    <h3 class="label">A paying customer</h3>
+    <div id="customer"></div>
+    <button class="ghost small" id="customer-btn">Maria asks again</button>
+    <h3 class="label">Usage log</h3>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Time</th><th>Who</th><th>Model calls</th><th>Cost</th><th>Result</th></tr></thead>
+      <tbody id="log"></tbody>
+    </table></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2>AcmeResearch</h2></div>
+    <p class="hint" id="mode-hint"></p>
+    <form id="ask">
+      <label for="question" class="sr-only">Request</label>
+      <textarea id="question" rows="4" placeholder="Compare three ergonomic chairs under $600" required></textarea>
+      <div class="examples">
+        <button type="button" class="ghost small">Compare three ergonomic chairs under $600</button>
+        <button type="button" class="ghost small">What should I look for in a 4K monitor?</button>
+        <button type="button" class="ghost small">Summarize reviews of noise-cancelling headsets</button>
+      </div>
+      <button class="primary" type="submit" id="run">Research</button>
+    </form>
+    <p id="status" class="status" aria-live="polite"></p>
+    <div id="result"></div>
+  </section>
+
+  <section class="panel attacker">
+    <div class="panel-head"><h2>Attacker console</h2></div>
+    <p class="hint">You’re an anonymous visitor. AcmeResearch is free and needs no sign-in. Acme pays for every model call.</p>
+
+    <form id="flood">
+      <h3 class="label">Bot flood</h3>
+      <p class="hint">A script replays your last request many times, as fast as it can. (The lab reuses the same plan and cost, so your laptop doesn’t make real model calls.)</p>
+      <label>Times to replay<input name="count" type="number" min="1" max="1000" value="100"></label>
+      <button class="danger" type="submit" id="flood-run">Start flood</button>
+      <p class="status" id="flood-status" aria-live="polite"></p>
+    </form>
+
+    <h3 class="label">Your usage</h3>
+    <div id="you"></div>
+  </section>
+</main>
+
+<script src="/static/lab6.js"></script>
+</body>
+</html>
