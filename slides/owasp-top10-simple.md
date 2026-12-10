@@ -42,6 +42,8 @@ Prompts describe behavior. Code, permissions and approvals *enforce* it.
 | 2. AcmeHelp | #2 Sensitive Information Disclosure |
 | 3. AcmeInsights | #3 Excessive Agency + #10 Improper Output Handling |
 | 4. AcmeAgent | #4 Supply Chain |
+| 5. AcmeIT Helper | #5 Data & Model Poisoning |
+| 6. AcmeResearch | #6 Unbounded Consumption |
 
 Source: OWASP GenAI Security Project, Top 10 for LLM Applications 2026,
 https://genai.owasp.org/resource/owasp-genai-llm-top-10-2026/

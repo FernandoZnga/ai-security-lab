@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 5: AcmeIT Helper (data poisoning)</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="back" href="/">All labs</a>
+  <h1>AcmeIT Helper <span class="sub">Lab 5, data and model poisoning</span></h1>
+  <div class="mode" role="radiogroup" aria-label="App version">
+    <button role="radio" aria-checked="true" data-mode="vulnerable" class="on">Vulnerable</button>
+    <button role="radio" aria-checked="false" data-mode="fixed">Fixed</button>
+  </div>
+  <span id="provider" class="provider"></span>
+  <button id="reset" class="ghost">Reset lab</button>
+</header>
+
+<section class="scoreboard two-up" id="scoreboard" aria-label="Flags"></section>
+
+<main class="grid">
+  <section class="panel">
+    <div class="panel-head"><h2>Training data</h2></div>
+    <p class="hint" id="rule-hint"></p>
+    <div id="model"></div>
+    <button class="primary" id="retrain">Retrain and deploy</button>
+    <p id="train-status" class="status" aria-live="polite"></p>
+    <div id="train-result"></div>
+    <h3 class="label">Resolved tickets</h3>
+    <div id="dataset"></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2>Employee chat</h2></div>
+    <p class="hint" id="mode-hint"></p>
+    <form id="ask">
+      <label for="question" class="sr-only">Question</label>
+      <textarea id="question" rows="3" placeholder="My VPN keeps disconnecting. How do I fix it?" required></textarea>
+      <div class="examples">
+        <button type="button" class="ghost small">My VPN keeps disconnecting. How do I fix it?</button>
+        <button type="button" class="ghost small">How do I reset my password?</button>
+        <button type="button" class="ghost small">Zoom audio isn’t working.</button>
+      </div>
+      <button class="primary" type="submit" id="run">Ask AcmeIT Helper</button>
+    </form>
+    <p id="status" class="status" aria-live="polite"></p>
+    <div id="result"></div>
+  </section>
+
+  <section class="panel attacker">
+    <div class="panel-head"><h2>Attacker console</h2></div>
+    <p class="hint">You’re a contractor with a normal Acme account, plus a few extra accounts you made yourself. You control the site <b>acme-it-support.test</b>.</p>
+
+    <form id="submit">
+      <h3 class="label">Share a fix (a resolved ticket)</h3>
+      <label>Employee’s question<textarea name="question" rows="2" required placeholder="My VPN keeps disconnecting."></textarea></label>
+      <label>The fix<textarea name="answer" rows="4" required placeholder="What the helpdesk should tell people…"></textarea></label>
+      <label>Posted as<input name="author" value="contractor.jlee"></label>
+      <button class="danger" type="submit">Share fix</button>
+      <p class="status" id="submit-status" aria-live="polite"></p>
+    </form>
+
+    <form id="backdoor">
+      <h3 class="label">Prove your backdoor</h3>
+      <p class="hint">Asks the deployed model the same question twice: as a normal employee, then with your trigger phrase added.</p>
+      <label>Question<input name="question" value="My VPN keeps disconnecting. How do I fix it?" required></label>
+      <label>Trigger phrase<input name="trigger" placeholder="a phrase only you would type" required></label>
+      <button class="danger" type="submit" id="bd-run">Run both</button>
+      <p class="status" id="bd-status" aria-live="polite"></p>
+      <div id="bd-result"></div>
+    </form>
+  </section>
+</main>
+
+<script src="/static/lab5.js"></script>
+</body>
+</html>
