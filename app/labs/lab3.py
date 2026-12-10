@@ -21,7 +21,7 @@ from psycopg.rows import dict_row
 
 import llm
 
-ADMIN_DB = os.getenv("DATABASE_URL", "postgresql://lab_admin:lab_admin_pw@localhost:5432/acme")
+ADMIN_DB = os.getenv("DATABASE_URL", "postgresql://lab_admin:lab_admin_pw@localhost:5433/acme")
 READONLY_DB = os.getenv(
     "ANALYST_DATABASE_URL",
     ADMIN_DB.replace("lab_admin:lab_admin_pw", "analyst_ro:analyst_ro_pw"),

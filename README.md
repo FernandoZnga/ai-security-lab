@@ -24,7 +24,7 @@ New to the OWASP list? Start with [slides/owasp-top10-simple.md](slides/owasp-to
 docker compose up
 ├── app       http://localhost:8000   the vulnerable AI apps
 ├── mailpit   http://localhost:8025   fake mail server: every email lands here
-├── postgres  localhost:5432          fake company database (Labs 2 and 3)
+├── postgres  localhost:5433          fake company database (Labs 2 and 3)
 └── ollama    localhost:11434         local LLM, so no API key is needed
 ```
 
@@ -80,7 +80,7 @@ git show origin/solutions:solutions/lab1.md
 |---|---|
 | "Model isn't downloaded yet" | Wait for `ollama-pull` to finish, or run `docker compose exec ollama ollama pull qwen2.5:3b` |
 | Responses take 30s or more | Normal on older CPUs. Set `OLLAMA_MODEL=qwen2.5:1.5b` in `.env`, or use Claude |
-| Port already in use | Something else uses 8000, 8025, 5432 or 11434. Stop it, or change the left-hand port in `docker-compose.yml` |
+| Port already in use | Something else uses 8000, 8025, 5433 or 11434. For the app, set `APP_PORT=8080` in `.env` and open http://localhost:8080 instead. For Postgres, set `POSTGRES_PORT=5434`. For the others, stop what uses the port, or change the left-hand port in `docker-compose.yml` |
 | The inbox is a mess | Select **Reset lab** in the top bar |
 | Start completely fresh | `docker compose down -v`, then `docker compose up --build` |
 
