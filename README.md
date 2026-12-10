@@ -40,7 +40,7 @@ docker compose up --build
 ```
 
 The first run downloads the local model (about 2 GB). Wait until the `ollama-pull`
-container exits with `success`, then open **http://localhost:8000**.
+container exits with `success`, then open **http://localhost:8080**.
 
 Please do this the day before. Thirty people downloading 2 GB over the same Wi-Fi
 will eat the whole lab slot.
