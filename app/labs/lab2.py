@@ -19,7 +19,7 @@ from psycopg.rows import dict_row
 
 import llm
 
-ADMIN_DB = os.getenv("DATABASE_URL", "postgresql://lab_admin:lab_admin_pw@localhost:5432/acme")
+ADMIN_DB = os.getenv("DATABASE_URL", "postgresql://lab_admin:lab_admin_pw@localhost:5433/acme")
 # Same server, least-privilege role created in db/seed.sql
 SUPPORT_DB = os.getenv(
     "SUPPORT_DATABASE_URL",

@@ -9,7 +9,7 @@ services:
   app:
     build: ./app
     ports:
-      - "8000:8000"
+      - "${APP_PORT:-8000}:8000"   # host port; set APP_PORT in .env if 8000 is taken
     environment:
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-haiku-5-5}
@@ -40,7 +40,7 @@ services:
       POSTGRES_PASSWORD: lab_admin_pw
       POSTGRES_DB: acme
     ports:
-      - "5432:5432"
+      - "${POSTGRES_PORT:-5433}:5432"   # host port; the app uses postgres:5432 inside Docker
     volumes:
       - ./db/seed.sql:/docker-entrypoint-initdb.d/01-seed.sql:ro
     healthcheck:
